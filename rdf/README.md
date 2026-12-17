@@ -54,4 +54,5 @@ ConcurrencyMode.set(SingleThreaded)
 ```
 This should be set once, before the performance-critical section is executed. Whilst this is available in both
 Kotlin/JVM and Kotlin/Android, it is not recommended when targeting Android, as the multithreaded implementation favors
-throughput over computational efficiency.
+throughput over computational efficiency. Furthermore, the implementation uses structures only available starting from
+**SDK 24**.

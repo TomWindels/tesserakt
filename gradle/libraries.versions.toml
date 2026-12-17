@@ -3,7 +3,7 @@
 # `AutoCloseable`, used throughout the code base (mainly serialization) is only available starting from Android SDk 19
 minSdk = "19"
 compileSdk = "36"
-android-plugin = "9.0.1"
+android-plugin = "9.5.3"
 kotlin = "2.4.10"
 kotlinx-benchmark = "0.4.17"
 kotlinx-coroutines = "1.11.0"
