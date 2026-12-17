@@ -27,6 +27,15 @@ jobs:
       - name: Validating Android Lint
         run: ./gradlew lint
 
+      - name: Store reports on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: checks-reports
+          path: |
+            **/build/reports/
+            **/build/test-results/
+
   test:
     name: "Testing"
     runs-on: macos-latest
@@ -46,6 +55,15 @@ jobs:
 
       - name: Executing tests
         run: ./gradlew allTests
+
+      - name: Store reports on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-reports
+          path: |
+            **/build/reports/
+            **/build/test-results/
 
   publish-release-maven:
     name: "Publish to Maven Central"
