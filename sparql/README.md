@@ -13,7 +13,7 @@ For regular data stores, executing SPARQL queries is straightforward.
 val store = buildStore {
     /* See rdf-dsl for more information */
     val ex = prefix("ex", "http://example.org/")
-    ex("tesserakt") has ex("feature") being ex("SparqlEngine")
+    (ex / "tesserakt") (ex / "feature") (ex / "SparqlEngine")
 }
 
 // creating the query object
@@ -26,9 +26,8 @@ val bindings = store.query(query) // bindings = [{s = <http://example.org/tesser
 The incremental evaluation supports mutating the data whilst maintaining up-to-date query results. The most straightforward way of achieving this is by using an `ObservableStore` instance.
 ```kt
 // generating data
-// ... or any other `Iterable<Quad>` source
 val quad = Quad(
-    "tesserakt".asNamedTerm(),
+    Quad.NamedTerm("tesserakt"),
     // ...,
     // ...
 )
@@ -39,14 +38,29 @@ store.add(quad)
 val query = Query.Select("SELECT ?s { ?s ?p ?o }")
 
 // executing the query, getting its results
+// we also could have used `store.queryDeffered(query)`, deferring evaluation until the first request for `results`
+// this has the added benefit that the query planner can use the most updated data
+//  characteristics (those at the time of querying instead of those at the time of creating the evaluation object)
 val evaluation = store.query(query)
+
+// we get its first results
+// if this evaluation was created using `queryDeferred()`, it would use the data characteristics
+//  of its associated store at this point in time instead
 var bindings = evaluation.results // bindings = [{s = <tesserakt>}]
 
-// removing the data
+// removing the data - `evaluation.results` will yield different solutions
 store.remove(quad)
 
-// updating the value of the bindings
+// we obtain the updated solutions
 bindings = evaluation.results // bindings = []
+
+// we no longer care for its results, so we close the observer
+// failing to do so would result in both a memory leak and superfluous computations
+evaluation.close()
+
+// the ongoing evaluation objects implement the `AutoClosable` interface, meaning that the Kotlin `AutoClosable.use {}`
+//  method is available here too:
+// `store.query(query).use { evaluation -> ... }`
 ```
 ## Module overview
 Most projects using the SPARQL engine only have to depend on the main `tesserakt-sparql` module. If you do need access to (some of) the internals, this overview describing the responsibilities of the various internal modules can come in handy.
