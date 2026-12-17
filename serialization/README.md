@@ -23,7 +23,7 @@ The `Serializer` instance obtained through the second method also allows for ser
 val store = buildStore {
     /* See rdf-dsl for more information */
     val ex = prefix("ex", "http://example.org/")
-    ex("tesserakt") has ex("feature") being ex("SparqlEngine")
+    (ex / "tesserakt") (ex / "feature") (ex / "SparqlEngine")
 }
 
 // using the default Turtle serializer
@@ -39,7 +39,7 @@ Some serializers, such as those obtained from the `Turtle` and `TriG` formats, a
 val rdf: RDF_DSL = {
     /* See rdf-dsl for more information */
     val ex = prefix("ex", "http://example.org/")
-    ex("tesserakt") has ex("feature") being ex("SparqlEngine")
+    (ex / "tesserakt") (ex / "feature") (ex / "SparqlEngine")
 }
 
 val store = buildStore(block = rdf)
