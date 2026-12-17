@@ -17,11 +17,7 @@ import io.ktor.http.*
 import io.ktor.server.routing.*
 import io.ktor.server.testing.*
 import kotlinx.serialization.json.Json
-import kotlin.test.Test
-import kotlin.test.assertContentEquals
-import kotlin.test.assertEquals
-import kotlin.test.assertFailsWith
-import kotlin.test.fail
+import kotlin.test.*
 
 class SparqlEndpointTest {
 
@@ -49,7 +45,7 @@ class SparqlEndpointTest {
     fun insertTest() = test { client ->
         val response = client.sparqlUpdate {
             insert {
-                NamedTerm("user") has NamedTerm("name") being Quad.Literal("Test")
+                (NamedTerm("user")) (NamedTerm("name")) (Quad.Literal("Test"))
             }
         }
         assertEquals(HttpStatusCode.OK, response.status)
@@ -65,7 +61,7 @@ class SparqlEndpointTest {
 
         val insertion = client.sparqlUpdate {
             insert {
-                NamedTerm("user") has NamedTerm("name") being Quad.Literal("Test")
+                (NamedTerm("user")) (NamedTerm("name")) (Quad.Literal("Test"))
             }
         }
         assertEquals(HttpStatusCode.OK, insertion.status)
@@ -94,7 +90,7 @@ class SparqlEndpointTest {
                         name = "update",
                         value = SparqlUpdateRequestBuilder().apply {
                             add(buildStore {
-                                NamedTerm("user") has NamedTerm("name") being Quad.Literal("Test")
+                                (NamedTerm("user")) (NamedTerm("name")) (Quad.Literal("Test"))
                             })
                         }.toQueryString()
                     )
@@ -141,7 +137,7 @@ class SparqlEndpointTest {
 
         val insertion = client.sparqlUpdate {
             insert {
-                NamedTerm("user") has NamedTerm("name") being Quad.Literal("Test")
+                (NamedTerm("user")) (NamedTerm("name")) (Quad.Literal("Test"))
             }
         }
         assertEquals(HttpStatusCode.OK, insertion.status)
@@ -155,7 +151,7 @@ class SparqlEndpointTest {
 
         val deletion = client.sparqlUpdate {
             delete {
-                NamedTerm("user") has NamedTerm("name") being Quad.Literal("Test")
+                (NamedTerm("user")) (NamedTerm("name")) (Quad.Literal("Test"))
             }
         }
         assertEquals(HttpStatusCode.OK, deletion.status)
