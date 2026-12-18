@@ -3,6 +3,7 @@ package dev.tesserakt.concurrent
 import dev.tesserakt.util.SimpleList
 import java.util.concurrent.atomic.AtomicInteger
 import java.util.concurrent.atomic.AtomicReferenceArray
+import kotlin.time.Duration
 
 /**
  * An append-only [SimpleList] that is safe to [add] to and [get] from concurrently, without any locking.
@@ -15,7 +16,9 @@ import java.util.concurrent.atomic.AtomicReferenceArray
  * [clear] is not safe to call while other threads are calling [add].
  */
 class SegmentedConcurrentList<T>(
-    initialCapacity: Int = 16
+    initialCapacity: Int = 16,
+    /** How long [get] waits for an in-progress [add] to complete, see the class documentation. */
+    private val waitTimeout: Duration = DEFAULT_WAIT_TIMEOUT,
 ): SimpleList<T> {
 
     private object NullElement
@@ -63,20 +66,42 @@ class SegmentedConcurrentList<T>(
         return index
     }
 
+    /**
+     * Returns the element at [index]. If the [add] that claimed [index] is still in progress, this waits for it to
+     *  complete, for at most [waitTimeout].
+     *
+     * @throws IndexOutOfBoundsException if [index] is not in `0 ..< size`
+     * @throws IllegalStateException if the element at [index] has not been written after waiting for [waitTimeout]
+     */
     override operator fun get(index: Int): T {
-        if (index < 0 || index >= _size.get()) {
-            throw IndexOutOfBoundsException("Index $index out of bounds for size $size")
-        }
         val pos = index + base
         val segmentSize = pos.takeHighestOneBit()
-        val segment = table.get(segmentSize.countTrailingZeroBits() - baseShift)
+        val segmentIndex = segmentSize.countTrailingZeroBits() - baseShift
+        val offset = pos - segmentSize
+        var wait: SpinWait? = null
+        while (true) {
+            // re-checked every attempt, so a concurrent `clear` can't leave us waiting on an element that never arrives
+            if (index < 0 || index >= _size.get()) {
+                throw IndexOutOfBoundsException("Index $index out of bounds for size $size")
+            }
+            val element = table.get(segmentIndex)?.get(offset)
+            if (element != null) {
+                @Suppress("UNCHECKED_CAST")
+                return (if (element === NullElement) null else element) as T
+            }
             // the `add` for this index is still in progress
-            ?: throw IndexOutOfBoundsException("Element at index $index is still being added")
-        val element = segment.get(pos - segmentSize)
-            ?: throw IndexOutOfBoundsException("Element at index $index is still being added")
-        @Suppress("UNCHECKED_CAST")
-        return (if (element === NullElement) null else element) as T
+            val w = wait ?: SpinWait(waitTimeout).also { wait = it }
+            if (!w.await()) {
+                throw incompleteAddException(index, waitTimeout)
+            }
+        }
     }
+
+    /**
+     * Claims the next index without ever writing an element to it, mimicking an [add] that failed after claiming its
+     *  index. Only meant for testing.
+     */
+    internal fun claimIndexWithoutWriting(): Int = _size.getAndIncrement()
 
     override fun clear() {
         _size.set(0)
