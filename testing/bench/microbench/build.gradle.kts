@@ -29,6 +29,18 @@ benchmark {
         register("jvm")
         register("js")
     }
+    configurations {
+        // `./gradlew :testing:bench:microbench:jvmConcurrentListBenchmark`
+        register("concurrentList") {
+            include("ConcurrentListBenchmark")
+            warmups = 3
+            iterations = 5
+            iterationTime = 1
+            iterationTimeUnit = "s"
+            mode = "avgt"
+            outputTimeUnit = "ms"
+        }
+    }
 }
 
 allOpen {

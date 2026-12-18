@@ -32,15 +32,14 @@ class SpinLockBufferedIteratorTest {
             val t = thread { buffered.producerLoop() }
             val readers = List(2) {
                 thread {
-                    var element = buffered.getNext()
-                    while (element != null) {
-                        results.add(element)
-                        element = try {
-                            buffered.getNext()
-                        } catch (t: Throwable) {
-                            failure = t
-                            throw t
+                    try {
+                        while (true) {
+                            val element = buffered.getNext() ?: break
+                            results.add(element)
                         }
+                    } catch (t: Throwable) {
+                        failure = t
+                        throw t
                     }
                 }
             }
@@ -78,16 +77,15 @@ class SpinLockBufferedIteratorTest {
             val t = thread { buffered.producerLoop() }
             val readers = List(2) {
                 thread {
-                    var element = buffered.getNext()
-                    while (element != null) {
-                        results.add(element)
-                        element = try {
-                            buffered.getNext()
-                        } catch (t: Throwable) {
-                            failures[it] = t
-                            // no need to clog the console with thread failures
-                            return@thread
+                    try {
+                        while (true) {
+                            val element = buffered.getNext() ?: break
+                            results.add(element)
                         }
+                    } catch (t: Throwable) {
+                        failures[it] = t
+                        // no need to clog the console with thread failures
+                        return@thread
                     }
                     throw AssertionError("Reader thread reached its natural end unexpectedly!")
                 }
