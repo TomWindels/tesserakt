@@ -2,7 +2,6 @@ package dev.tesserakt
 
 import dev.tesserakt.concurrent.CopyOnGrowConcurrentList
 import dev.tesserakt.concurrent.SegmentedConcurrentList
-import dev.tesserakt.concurrent.SimpleConcurrentList
 import dev.tesserakt.util.SimpleList
 import kotlinx.benchmark.*
 import java.util.concurrent.Callable
@@ -11,9 +10,6 @@ import java.util.concurrent.Executors
 
 /**
  * Compares the concurrent [SimpleList] implementations.
- *
- * `simple` is the original [SimpleConcurrentList], included as a performance reference only: it can lose elements
- *  when used concurrently.
  *
  * Run using `./gradlew :testing:bench:microbench:jvmConcurrentListBenchmark`
  */
@@ -83,7 +79,6 @@ class ConcurrentListBenchmark {
     }
 
     private fun create(): SimpleList<Int> = when (implementation) {
-        "simple" -> SimpleConcurrentList(INITIAL_CAPACITY)
         "segmented" -> SegmentedConcurrentList(INITIAL_CAPACITY)
         "copyOnGrow" -> CopyOnGrowConcurrentList(INITIAL_CAPACITY)
         else -> throw IllegalArgumentException("Unknown implementation `$implementation`")
