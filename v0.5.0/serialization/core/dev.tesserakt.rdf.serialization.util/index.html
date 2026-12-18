@@ -1,0 +1,390 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>dev.tesserakt.rdf.serialization.util</title>
+<link href="../../../images/logo-icon.svg" rel="icon" type="image/svg"><script>var pathToRoot = "../../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="../../../scripts/sourceset_dependencies.js" async></script>
+<link href="../../../styles/style.css" rel="Stylesheet">
+<link href="../../../styles/main.css" rel="Stylesheet">
+<link href="../../../styles/prism.css" rel="Stylesheet">
+<link href="../../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../../scripts/navigation-loader.js" async></script>
+<script type="text/javascript" src="../../../scripts/platform-content-handler.js" async></script>
+<script type="text/javascript" src="../../../scripts/main.js" defer></script>
+<script type="text/javascript" src="../../../scripts/prism.js" async></script>
+<script type="text/javascript" src="../../../ui-kit/ui-kit.min.js" defer></script></head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+<a class="library-name--link" href="../../../index.html" tabindex="1">
+                    tesserakt
+            </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector jvm-like" data-active="" aria-pressed="true" data-filter=":serialization:core/commonJvmMain">commonJvm</button>
+                <button class="platform-tag platform-selector common-like" data-active="" aria-pressed="true" data-filter=":serialization:core/commonMain">common</button>
+                <button class="platform-tag platform-selector js-like" data-active="" aria-pressed="true" data-filter=":serialization:core/jsMain">js</button>
+                <button class="platform-tag platform-selector native-like" data-active="" aria-pressed="true" data-filter=":serialization:core/nativeMain">native</button>
+                <button class="platform-tag platform-selector wasm-like" data-active="" aria-pressed="true" data-filter=":serialization:core/wasmJsMain">wasmJs</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox" data-role="dropdown-toggle" aria-controls="platform-tags-listbox" aria-haspopup="listbox" aria-expanded="false" aria-label="Toggle source sets"></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option jvm-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":serialization:core/commonJvmMain" data-filter=":serialization:core/commonJvmMain">
+                                <span class="checkbox--icon"></span>
+                                commonJvm
+                            </label>
+                        </li>
+                        <li role="option" class="dropdown--option platform-selector-option common-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":serialization:core/commonMain" data-filter=":serialization:core/commonMain">
+                                <span class="checkbox--icon"></span>
+                                common
+                            </label>
+                        </li>
+                        <li role="option" class="dropdown--option platform-selector-option js-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":serialization:core/jsMain" data-filter=":serialization:core/jsMain">
+                                <span class="checkbox--icon"></span>
+                                js
+                            </label>
+                        </li>
+                        <li role="option" class="dropdown--option platform-selector-option native-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":serialization:core/nativeMain" data-filter=":serialization:core/nativeMain">
+                                <span class="checkbox--icon"></span>
+                                native
+                            </label>
+                        </li>
+                        <li role="option" class="dropdown--option platform-selector-option wasm-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":serialization:core/wasmJsMain" data-filter=":serialization:core/wasmJsMain">
+                                <span class="checkbox--icon"></span>
+                                wasmJs
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button" type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config="{&quot;defaultSize&quot;: 280, &quot;minSize&quot;: 200, &quot;maxSize&quot;: 400}">
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list" data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    tesserakt
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="package" id="content" pageids="serialization.core::dev.tesserakt.rdf.serialization.util////PointingToDeclaration//-428111083">
+  <div class="breadcrumbs"><a href="../index.html">serialization.core</a><span class="delimiter">/</span><span class="current">dev.tesserakt.rdf.serialization.util</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span><span>Package-level</span></span> <span><span>declarations</span></span></h1>
+  </div>
+  <div class="tabbedcontent">
+    <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="TYPE">Types</button><button class="section-tab" data-togglable="FUNCTION,EXTENSION_FUNCTION">Functions</button></div>
+    <div class="tabs-section-body">
+      <div data-togglable="TYPE">
+        <h2 class="tableheader">Types</h2>
+        <div class="table"><a data-name="-629209598%2FClasslikes%2F-1836605324" anchor-label="BufferedCharStream" id="-629209598%2FClasslikes%2F-1836605324" data-filterable-set=":serialization:core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":serialization:core/commonMain" data-filterable-set=":serialization:core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-buffered-char-stream/index.html"><span>Buffered</span><wbr><span>Char</span><wbr><span><span>Stream</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-629209598%2FClasslikes%2F-1836605324"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":serialization:core/commonMain"><div class="symbol monospace"><span class="token keyword">interface </span><a href="-buffered-char-stream/index.html">BufferedCharStream</a> : <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-auto-closeable/index.html">AutoCloseable</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="720071751%2FClasslikes%2F-1836605324" anchor-label="BufferedString" id="720071751%2FClasslikes%2F-1836605324" data-filterable-set=":serialization:core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":serialization:core/commonMain" data-filterable-set=":serialization:core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-buffered-string/index.html"><span>Buffered</span><wbr><span><span>String</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="720071751%2FClasslikes%2F-1836605324"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":serialization:core/commonMain"><div class="symbol monospace"><span class="token keyword">class </span><a href="-buffered-string/index.html">BufferedString</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">source<span class="token operator">: </span><a href="../../../serialization/common/dev.tesserakt.rdf.serialization.core/-data-stream/index.html">DataStream</a><span class="token punctuation">, </span></span><span class="parameter ">capacity<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span><span class="token constant">1024</span></span></span><span class="token punctuation">)</span> : <a href="-buffered-char-stream/index.html">BufferedCharStream</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-622048382%2FClasslikes%2F-1836605324" anchor-label="CircularCharBuffer" id="-622048382%2FClasslikes%2F-1836605324" data-filterable-set=":serialization:core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":serialization:core/commonMain" data-filterable-set=":serialization:core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-circular-char-buffer/index.html"><span>Circular</span><wbr><span>Char</span><wbr><span><span>Buffer</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-622048382%2FClasslikes%2F-1836605324"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":serialization:core/commonMain"><div class="symbol monospace"><span class="token keyword">class </span><a href="-circular-char-buffer/index.html">CircularCharBuffer</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">capacity<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span><span class="token constant">1024</span></span></span><span class="token punctuation">)</span> : <a href="-deserialization-context-provider/index.html">DeserializationContextProvider</a></div><div class="brief "><p class="paragraph">A circular buffer, storing characters efficiently for streaming use of various <a href="../../../serialization/common/dev.tesserakt.rdf.serialization.core/-data-stream/index.html">dev.tesserakt.rdf.serialization.core.DataStream</a> implementations during the deserialization process.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-121050746%2FClasslikes%2F-1836605324" anchor-label="DeserializationContextProvider" id="-121050746%2FClasslikes%2F-1836605324" data-filterable-set=":serialization:core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":serialization:core/commonMain" data-filterable-set=":serialization:core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-deserialization-context-provider/index.html"><span>Deserialization</span><wbr><span>Context</span><wbr><span><span>Provider</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-121050746%2FClasslikes%2F-1836605324"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":serialization:core/commonMain"><div class="symbol monospace"><span class="token keyword">interface </span><a href="-deserialization-context-provider/index.html">DeserializationContextProvider</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-296171545%2FClasslikes%2F-1836605324" anchor-label="EscapeSequenceHelper" id="-296171545%2FClasslikes%2F-1836605324" data-filterable-set=":serialization:core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":serialization:core/commonMain" data-filterable-set=":serialization:core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-escape-sequence-helper/index.html"><span>Escape</span><wbr><span>Sequence</span><wbr><span><span>Helper</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-296171545%2FClasslikes%2F-1836605324"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":serialization:core/commonMain"><div class="symbol monospace"><span class="token keyword">object </span><a href="-escape-sequence-helper/index.html">EscapeSequenceHelper</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1900865723%2FClasslikes%2F-514286888" anchor-label="FileCharStream" id="-1900865723%2FClasslikes%2F-514286888" data-filterable-set=":serialization:core/commonJvmMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":serialization:core/commonJvmMain" data-filterable-set=":serialization:core/commonJvmMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-file-char-stream/index.html"><span>File</span><wbr><span>Char</span><wbr><span><span>Stream</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1900865723%2FClasslikes%2F-514286888"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":serialization:core/commonJvmMain" data-filterable-set=":serialization:core/commonJvmMain" data-active="" data-toggle=":serialization:core/commonJvmMain">commonJvm</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":serialization:core/commonJvmMain"><div class="symbol monospace"><span class="token keyword">class </span><a href="-file-char-stream/index.html">FileCharStream</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">source<span class="token operator">: </span><a href="https://developer.android.com/reference/kotlin/java/io/Reader.html">Reader</a></span></span><span class="token punctuation">)</span> : <a href="-buffered-char-stream/index.html">BufferedCharStream</a>, <a href="-deserialization-context-provider/index.html">DeserializationContextProvider</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="FUNCTION">
+        <h2 class="tableheader">Functions</h2>
+        <div class="table"><a data-name="1878314630%2FFunctions%2F-1836605324" anchor-label="bail" id="1878314630%2FFunctions%2F-1836605324" data-filterable-set=":serialization:core/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":serialization:core/commonMain" data-filterable-set=":serialization:core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="bail.html"><span><span>bail</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1878314630%2FFunctions%2F-1836605324"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":serialization:core/commonMain"><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><a href="-buffered-char-stream/index.html">BufferedCharStream</a><span class="token punctuation">.</span><a href="bail.html"><span class="token function">bail</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">message<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-nothing/index.html">Nothing</a></div><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><a href="-buffered-char-stream/index.html">BufferedCharStream</a><span class="token punctuation">.</span><a href="bail.html"><span class="token function">bail</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">message<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">, </span></span><span class="parameter ">range<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.ranges/-int-range/index.html">IntRange</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-nothing/index.html">Nothing</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="30764402%2FFunctions%2F-428111083" anchor-label="BufferedCharStream" id="30764402%2FFunctions%2F-428111083" data-filterable-set=":serialization:core/commonJvmMain,:serialization:core/commonMain,:serialization:core/jsMain,:serialization:core/nativeMain,:serialization:core/wasmJsMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":serialization:core/commonJvmMain,:serialization:core/commonMain,:serialization:core/jsMain,:serialization:core/nativeMain,:serialization:core/wasmJsMain" data-filterable-set=":serialization:core/commonJvmMain,:serialization:core/commonMain,:serialization:core/jsMain,:serialization:core/nativeMain,:serialization:core/wasmJsMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-buffered-char-stream.html"><span>Buffered</span><wbr><span>Char</span><wbr><span><span>Stream</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="30764402%2FFunctions%2F-428111083"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":serialization:core/commonJvmMain" data-filterable-set=":serialization:core/commonJvmMain" data-active="" data-toggle=":serialization:core/commonJvmMain">commonJvm</button><button class="platform-bookmark" data-filterable-current=":serialization:core/commonMain" data-filterable-set=":serialization:core/commonMain" data-toggle=":serialization:core/commonMain">common</button><button class="platform-bookmark" data-filterable-current=":serialization:core/jsMain" data-filterable-set=":serialization:core/jsMain" data-toggle=":serialization:core/jsMain">js</button><button class="platform-bookmark" data-filterable-current=":serialization:core/nativeMain" data-filterable-set=":serialization:core/nativeMain" data-toggle=":serialization:core/nativeMain">native</button><button class="platform-bookmark" data-filterable-current=":serialization:core/wasmJsMain" data-filterable-set=":serialization:core/wasmJsMain" data-toggle=":serialization:core/wasmJsMain">wasmJs</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":serialization:core/commonJvmMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">fun </span><a href="-buffered-char-stream.html"><span class="token function">BufferedCharStream</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">input<span class="token operator">: </span>ERROR CLASS: Symbol not found for DataSource</span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-buffered-char-stream/index.html">BufferedCharStream</a></div></div><div class="content sourceset-dependent-content" data-togglable=":serialization:core/commonMain"><div class="symbol monospace"><span class="token keyword">expect </span><span class="token keyword">fun </span><a href="-buffered-char-stream.html"><span class="token function">BufferedCharStream</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">input<span class="token operator">: </span><a href="../../../serialization/common/dev.tesserakt.rdf.serialization.common/-data-source/index.html">DataSource</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-buffered-char-stream/index.html">BufferedCharStream</a></div></div><div class="content sourceset-dependent-content" data-togglable=":serialization:core/jsMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">fun </span><a href="-buffered-char-stream.html"><span class="token function">BufferedCharStream</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">input<span class="token operator">: </span><a href="../../../serialization/common/dev.tesserakt.rdf.serialization.common/-data-source/index.html">DataSource</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-buffered-char-stream/index.html">BufferedCharStream</a></div></div><div class="content sourceset-dependent-content" data-togglable=":serialization:core/nativeMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">fun </span><a href="-buffered-char-stream.html"><span class="token function">BufferedCharStream</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">input<span class="token operator">: </span><a href="../../../serialization/common/dev.tesserakt.rdf.serialization.common/-data-source/index.html">DataSource</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-buffered-char-stream/index.html">BufferedCharStream</a></div></div><div class="content sourceset-dependent-content" data-togglable=":serialization:core/wasmJsMain"><div class="symbol monospace"><span class="token keyword">actual </span><span class="token keyword">fun </span><a href="-buffered-char-stream.html"><span class="token function">BufferedCharStream</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">input<span class="token operator">: </span><a href="../../../serialization/common/dev.tesserakt.rdf.serialization.common/-data-source/index.html">DataSource</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-buffered-char-stream/index.html">BufferedCharStream</a></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1593646785%2FFunctions%2F-1836605324" anchor-label="expect" id="1593646785%2FFunctions%2F-1836605324" data-filterable-set=":serialization:core/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":serialization:core/commonMain" data-filterable-set=":serialization:core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="expect.html"><span><span>expect</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1593646785%2FFunctions%2F-1836605324"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":serialization:core/commonMain"><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><a href="-buffered-char-stream/index.html">BufferedCharStream</a><span class="token punctuation">.</span><a href="expect.html"><span class="token function">expect</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">condition<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token punctuation">, </span></span><span class="parameter ">message<span class="token operator">: </span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span></div><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><a href="-buffered-char-stream/index.html">BufferedCharStream</a><span class="token punctuation">.</span><a href="expect.html"><span class="token function">expect</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">char<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-char/index.html">Char</a><span class="token punctuation">, </span></span><span class="parameter ">offset<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span><span class="token constant">0</span></span></span><span class="token punctuation">)</span></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1130769679%2FFunctions%2F-1836605324" anchor-label="isDigit" id="1130769679%2FFunctions%2F-1836605324" data-filterable-set=":serialization:core/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":serialization:core/commonMain" data-filterable-set=":serialization:core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="is-digit.html"><span>is</span><wbr><span><span>Digit</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1130769679%2FFunctions%2F-1836605324"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":serialization:core/commonMain"><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-char/index.html">Char</a><span class="token punctuation">.</span><a href="is-digit.html"><span class="token function">isDigit</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-char/index.html">Char</a><span class="token operator">?</span><span class="token punctuation">.</span><a href="is-digit.html"><span class="token function">isDigit</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1518964543%2FFunctions%2F-1836605324" anchor-label="isHexDecimal" id="1518964543%2FFunctions%2F-1836605324" data-filterable-set=":serialization:core/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":serialization:core/commonMain" data-filterable-set=":serialization:core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="is-hex-decimal.html"><span>is</span><wbr><span>Hex</span><wbr><span><span>Decimal</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1518964543%2FFunctions%2F-1836605324"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":serialization:core/commonMain"><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-char/index.html">Char</a><span class="token punctuation">.</span><a href="is-hex-decimal.html"><span class="token function">isHexDecimal</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><br><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token punctuation">.</span><a href="is-hex-decimal.html"><span class="token function">isHexDecimal</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">Converts <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">this</a> into a <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-char/index.html">Char</a>, checking to see if it represents a hexadecimal value, or <code class="lang-kotlin">false</code> it represents EOF (= <code class="lang-kotlin">-1</code>)</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-912338773%2FFunctions%2F-1836605324" anchor-label="isWhitespace" id="-912338773%2FFunctions%2F-1836605324" data-filterable-set=":serialization:core/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":serialization:core/commonMain" data-filterable-set=":serialization:core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="is-whitespace.html"><span>is</span><wbr><span><span>Whitespace</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-912338773%2FFunctions%2F-1836605324"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":serialization:core/commonMain"><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-char/index.html">Char</a><span class="token punctuation">.</span><a href="is-whitespace.html"><span class="token function">isWhitespace</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-char/index.html">Char</a><span class="token operator">?</span><span class="token punctuation">.</span><a href="is-whitespace.html"><span class="token function">isWhitespace</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="2111115229%2FFunctions%2F-1836605324" anchor-label="nextIs" id="2111115229%2FFunctions%2F-1836605324" data-filterable-set=":serialization:core/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":serialization:core/commonMain" data-filterable-set=":serialization:core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="next-is.html"><span>next</span><wbr><span><span>Is</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2111115229%2FFunctions%2F-1836605324"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":serialization:core/commonMain"><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><a href="-buffered-char-stream/index.html">BufferedCharStream</a><span class="token punctuation">.</span><a href="next-is.html"><span class="token function">nextIs</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">char<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-char/index.html">Char</a><span class="token punctuation">, </span></span><span class="parameter ">offset<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span><span class="token constant">0</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-217177552%2FFunctions%2F-1836605324" anchor-label="nextIsEofOr" id="-217177552%2FFunctions%2F-1836605324" data-filterable-set=":serialization:core/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":serialization:core/commonMain" data-filterable-set=":serialization:core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="next-is-eof-or.html"><span>next</span><wbr><span>Is</span><wbr><span>Eof</span><wbr><span><span>Or</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-217177552%2FFunctions%2F-1836605324"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":serialization:core/commonMain"><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><a href="-buffered-char-stream/index.html">BufferedCharStream</a><span class="token punctuation">.</span><a href="next-is-eof-or.html"><span class="token function">nextIsEofOr</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">predicate<span class="token operator">: </span><span class="token punctuation">(</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-char/index.html">Char</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-2069285470%2FFunctions%2F-1836605324" anchor-label="peekOrBail" id="-2069285470%2FFunctions%2F-1836605324" data-filterable-set=":serialization:core/commonMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":serialization:core/commonMain" data-filterable-set=":serialization:core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="peek-or-bail.html"><span>peek</span><wbr><span>Or</span><wbr><span><span>Bail</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-2069285470%2FFunctions%2F-1836605324"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":serialization:core/commonMain"><div class="symbol monospace"><span class="token keyword">inline </span><span class="token keyword">fun </span><a href="-buffered-char-stream/index.html">BufferedCharStream</a><span class="token punctuation">.</span><a href="peek-or-bail.html"><span class="token function">peekOrBail</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-char/index.html">Char</a></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2026 Copyright</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
